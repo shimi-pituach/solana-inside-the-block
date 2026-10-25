@@ -1,0 +1,52 @@
+[
+ {
+  "pubkey": "Fd7btgySsrjuo25CJCj7oE7VPMyezDhnx7pZkj2v69Nk",
+  "version": "4.3.2",
+  "upcoming_slots": 6356
+ },
+ {
+  "pubkey": "HEL1USMZKAL2odpNBj2oCjffnFGaYwmbGmyewGv1e2TU",
+  "version": "4.3.2",
+  "upcoming_slots": 6068
+ },
+ {
+  "pubkey": "JUPiTERrZqgf1jUyR7dSkhMx4Kn2qJyekWsg3LT1h4b",
+  "version": "26.10.4",
+  "upcoming_slots": 3784
+ },
+ {
+  "pubkey": "EvnRmnMrd69kFdbLMxWkTn1icZ7DCceRhvmb2SJXqDo4",
+  "version": "26.10.4",
+  "upcoming_slots": 3128
+ },
+ {
+  "pubkey": "FBbqKvwLfKGZrKrfSbPJz4ymQ7zMarhRyZtu1RBkSe89",
+  "version": "26.10.3",
+  "upcoming_slots": 760
+ },
+ {
+  "pubkey": "mds4GEuiSgQRqveGyktWpETBFCb4AS2wDnhqwLHcT6Z",
+  "version": "4.4.0-beta.1",
+  "upcoming_slots": 148
+ },
+ {
+  "pubkey": "soLStaCk5TiGCpeLKa9Fvv6f5JQGMa6S3uhLh826e9N",
+  "version": "4.5.0-alpha.2",
+  "upcoming_slots": 120
+ },
+ {
+  "pubkey": "sce1oTWYVXv7a7Hy2skxREozs5nwkQ4wDT8XJSi5tgE",
+  "version": "4.5.0-alpha.2",
+  "upcoming_slots": 56
+ },
+ {
+  "pubkey": "AHZxzLeRGRfNVFrCmP58iJgEwbcXyZeAkZ32CmbfEmYR",
+  "version": "0.1.1",
+  "upcoming_slots": 108
+ },
+ {
+  "pubkey": "GGX3BEoZDqjxcw4AbCdu62ZTMrkpSgmPt81oP2mVuZNS",
+  "version": "4.3.0",
+  "upcoming_slots": 56
+ }
+]

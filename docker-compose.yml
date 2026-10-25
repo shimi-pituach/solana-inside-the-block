@@ -1,0 +1,51 @@
+services:
+  # DRY-RUN a sweep against a chosen validator (safe, sends nothing):
+  dryrun:
+    build: .
+    command: ["Fd7btgySsrjuo25CJCj7oE7VPMyezDhnx7pZkj2v69Nk"]
+    volumes:
+      - ./keys:/keys:ro        # funder.json (NEVER committed)
+      - ./raw_data:/raw_data   # every send + window recorded here
+    environment:
+      - SOLANA_RPC_URL=${SOLANA_RPC_URL:-https://api.mainnet-beta.solana.com}
+      - KEYS_DIR=/keys
+      - DATA_DIR=/raw_data
+
+  # LIVE sweep (actually spends, hard-capped by SPEND_CAP_LAMPORTS):
+  #   docker compose run live <VALIDATOR_PUBKEY>
+  live:
+    build: .
+    command: ["--live", "Fd7btgySsrjuo25CJCj7oE7VPMyezDhnx7pZkj2v69Nk"]
+    profiles: ["live"]
+    volumes:
+      - ./keys:/keys:ro
+      - ./raw_data:/raw_data
+    environment:
+      - SOLANA_RPC_URL=${SOLANA_RPC_URL:-https://api.mainnet-beta.solana.com}
+      - KEYS_DIR=/keys
+      - DATA_DIR=/raw_data
+      - SPEND_CAP_LAMPORTS=${SPEND_CAP_LAMPORTS:-50000000}
+      - SPENT_LAMPORTS_SO_FAR=${SPENT_LAMPORTS_SO_FAR:-0}
+
+  # Collect + analyze everything recorded so far:
+  analyze:
+    build: .
+    entrypoint: ["python", "/app/src/collect_and_analyze.py"]
+    profiles: ["analyze"]
+    volumes:
+      - ./keys:/keys:ro
+      - ./raw_data:/raw_data
+    environment:
+      - KEYS_DIR=/keys
+      - DATA_DIR=/raw_data
+
+  # Zero-cost observational capture + analysis (default submission path):
+  observe:
+    build: .
+    entrypoint: ["python", "/app/src/observe.py"]
+    volumes:
+      - ./raw_data:/raw_data
+    environment:
+      - DATA_DIR=/raw_data
+      - SOLANA_RPC_URL=${SOLANA_RPC_URL:-https://api.mainnet-beta.solana.com}
+      - BLOCKS_PER_VALIDATOR=${BLOCKS_PER_VALIDATOR:-15}
